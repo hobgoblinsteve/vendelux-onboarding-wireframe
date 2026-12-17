@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vendelux MVP onboarding: clickable wireframe</title>
+<meta name="claude:search" content="A clickable desktop wireframe of a proposed MVP onboarding for a B2B event-intelligence web app. One signup form (email, city, topics) leads to a curated events home, two free event previews with truncated attendee data, then a "previews used" pop-up, email verification (with an authenticator fallback) and a Contact sales form. Styled with a plum, rounded-card look. Sample data only.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#4a1942;--plum2:#5e2556;--plum-soft:#efe3ed;--bg:#f5f5f5;--line:#e4e2e6;--mute:#6b6670;--ink:#1a1a1a}
+*{box-sizing:border-box}
+body{margin:0;background:#e9e8ea;font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--ink);font-size:14px;line-height:1.45}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button{font:inherit;cursor:pointer}
+.ico{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-3px}
+/* prototype chrome */
+.proto{max-width:1320px;margin:0 auto;padding:12px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px}
+.proto b{font-weight:600}
+.proto button{background:#fff;border:1px solid #cfcbd2;border-radius:8px;padding:6px 12px;color:var(--ink)}
+.proto button:hover{border-color:var(--plum)}
+.proto label{display:inline-flex;gap:6px;align-items:center;background:#fff;border:1px solid #cfcbd2;border-radius:8px;padding:6px 12px;cursor:pointer}
+.proto .note{margin-left:auto;color:var(--mute)}
+.layout{max-width:1320px;margin:0 auto;padding:0 16px 32px;display:grid;grid-template-columns:210px minmax(0,1fr);gap:16px}
+@media (max-width:860px){.layout{grid-template-columns:1fr}.rail{display:flex;flex-wrap:wrap;gap:6px}.rail h3{width:100%}}
+.rail{align-self:start;position:sticky;top:12px}
+.rail h3{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:4px 0 8px}
+.rail button{display:block;width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:8px;padding:8px 10px;margin-bottom:4px;color:var(--ink);font-size:13px}
+.rail button:hover{background:#fff}
+.rail button[aria-current="step"]{background:#fff;border-color:var(--plum);color:var(--plum);font-weight:600}
+.rail small{display:block;color:var(--mute);font-weight:400;font-size:11.5px}
+/* app */
+.app{position:relative;background:var(--bg);border:1px solid #d7d4da;border-radius:12px;min-height:700px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.top{background:#fff;border-bottom:1px solid var(--line);height:56px;display:flex;align-items:center;padding:0 24px;gap:24px}
+.logo{font-weight:700;font-size:20px;color:var(--plum);letter-spacing:-.02em;display:flex;align-items:center;gap:6px}
+.logo i{display:inline-block;width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:13px solid #b4485f}
+.top nav{display:flex;gap:18px;font-size:14px;color:var(--mute)}
+.top nav span.on{color:var(--ink);font-weight:600}
+.top .sp{margin-left:auto;display:flex;align-items:center;gap:10px}
+.pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;font-size:12px;color:var(--mute)}
+.pill.warn{border-color:#d9a000;background:#fff8e1;color:#7a5a00}
+.av{width:30px;height:30px;border-radius:50%;background:var(--plum);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:600}
+.pad{padding:24px 28px 40px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px}
+.center{display:grid;place-items:start center;padding:36px 16px 48px}
+.form{width:100%;max-width:520px;padding:28px 32px 30px}
+h1{font-size:24px;line-height:1.2;margin:0 0 6px;font-weight:600;letter-spacing:-.01em}
+h2{font-size:18px;margin:0 0 6px;font-weight:600}
+.sub{color:var(--mute);margin:0 0 6px}
+.fld{position:relative;margin:22px 0 0}
+.fld input,.fld textarea{width:100%;padding:14px 12px;border:1px solid #8c8890;border-radius:4px;font:inherit;outline:none;background:#fff;color:var(--ink)}
+.fld input:focus,.fld textarea:focus{border:2px solid var(--plum);padding:13px 11px}
+.fld label{position:absolute;left:10px;top:-9px;background:#fff;padding:0 4px;font-size:12px;color:#555}
+.fld input:focus+label,.fld textarea:focus+label{color:var(--plum)}
+.help{font-size:12px;color:var(--mute);margin:6px 2px 0}
+.linkbtn{background:none;border:0;color:var(--plum);padding:0;font-weight:500;text-decoration:underline;text-underline-offset:2px}
+.dd{position:absolute;left:0;right:0;top:calc(100% + 2px);background:#fff;border-radius:4px;box-shadow:0 4px 16px rgba(0,0,0,.18);z-index:6;overflow:hidden}
+.dd[hidden]{display:none}
+.dd button{display:block;width:100%;text-align:left;background:#fff;border:0;padding:11px 16px;font-size:15px;color:#333}
+.dd button:first-child,.dd button:hover{background:#f0f0f0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid #cfcbd2;background:#fff;border-radius:999px;padding:5px 12px;font-size:13px;color:#333}
+.chip:hover{border-color:var(--plum)}
+.chip.sel{background:var(--plum-soft);border-color:var(--plum);color:var(--plum);font-weight:500}
+.chip.sel .ico{width:13px;height:13px}
+.sugl{font-size:12px;color:var(--mute);margin:14px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:8px;padding:10px 18px;font-weight:500;border:1px solid transparent}
+.btn.p{background:var(--plum);color:#fff}
+.btn.p:hover{background:var(--plum2)}
+.btn.p:disabled{background:#cfcad0;color:#fff;cursor:not-allowed}
+.btn.o{background:#fff;border-color:#cfcbd2;color:var(--ink)}
+.btn.o:hover{border-color:var(--plum)}
+.btn.o:disabled{color:#a9a5ad;cursor:not-allowed}
+.btn.w{width:100%;margin-top:24px;padding:12px}
+.btn.s{padding:6px 12px;font-size:13px}
+/* home */
+.banner{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-left:4px solid var(--plum);border-radius:8px;padding:12px 14px;margin:14px 0 6px}
+.banner.fb{border-left-color:#d9a000}
+.banner span{flex:1}
+.banner button{background:none;border:0;color:var(--mute);padding:2px}
+.ctx{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px;font-size:13px;color:var(--mute)}
+.search{display:flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 14px;color:var(--mute);margin:14px 0 10px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.filters span{display:inline-flex;gap:6px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:13px;color:#444}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;margin-top:14px}
+.ev{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.eh{height:110px;display:grid;place-items:center;text-align:center;color:#fff;font-weight:700;letter-spacing:.01em;padding:10px 16px;position:relative;font-size:15px;line-height:1.2}
+.g1{background:linear-gradient(135deg,#6b2661,#2d0e29)}
+.g2{background:linear-gradient(135deg,#e8736f,#9d4560)}
+.g3{background:linear-gradient(135deg,#f0a267,#d9615f)}
+.g4{background:linear-gradient(135deg,#5a2150,#35122f)}
+.g5{background:linear-gradient(135deg,#e69be6,#a24a78)}
+.why{position:absolute;left:8px;top:8px;background:rgba(255,255,255,.22);border-radius:999px;padding:2px 9px;font-size:11px;font-weight:500}
+.eb{padding:14px 16px 14px;display:flex;flex-direction:column;gap:7px;flex:1}
+.eb h3{font-size:15px;margin:0 0 2px;font-weight:600}
+.meta{display:flex;gap:8px;align-items:center;color:#555;font-size:13px}
+.ef{margin-top:auto;border-top:1px solid var(--line);padding-top:11px;display:flex;justify-content:space-between;align-items:center}
+.ef b{font-size:19px;font-weight:600}
+.ef small{color:var(--mute);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;margin-left:4px}
+.done{font-size:11px;color:#2f6f4f;font-weight:600}
+/* event */
+.back{display:inline-flex;gap:6px;align-items:center;background:none;border:0;color:#333;padding:0 0 10px;font-size:13px}
+.hero{border-radius:12px;padding:20px 26px 24px;color:#fff;background:linear-gradient(135deg,#e8736f,#9d4560)}
+.hero.g1{background:linear-gradient(135deg,#6b2661,#2d0e29)}
+.hero .tags{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tag{background:rgba(255,255,255,.22);border-radius:999px;padding:3px 11px;font-size:11.5px;font-weight:600;letter-spacing:.03em}
+.hero h1{font-size:32px;margin:4px 0 12px;font-weight:700}
+.hero .m{display:flex;gap:20px;flex-wrap:wrap;font-size:13px;opacity:.95}
+.hero .m span{display:inline-flex;gap:6px;align-items:center}
+.acts{background:#fff;border:1px solid var(--line);border-radius:0 0 12px 12px;margin:-6px 0 0;padding:14px 18px;display:flex;gap:10px;justify-content:flex-end}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin:16px 0 14px}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:9px 12px;color:var(--mute);display:inline-flex;gap:6px;align-items:center;font-size:14px}
+.tabs button[aria-selected="true"]{color:var(--plum);border-color:var(--plum);font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px}
+@media (max-width:900px){.two{grid-template-columns:1fr}}
+.cp{padding:20px 22px}
+.cp p{margin:0 0 12px;color:#444}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+.stat{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font-size:20px;font-weight:600}
+.stat small{color:var(--mute)}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:12px;color:var(--mute);font-weight:500;padding:8px 12px;border-bottom:1px solid var(--line)}
+td{padding:11px 12px;border-bottom:1px solid #f0eef1;font-size:13.5px}
+.match{border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:600;background:#e4f4e9;color:#2f6f4f}
+.match.m2{background:#fff3d1;color:#7a5a00}
+.tw{position:relative}
+.blur{filter:blur(5px);user-select:none;pointer-events:none}
+.gate{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:linear-gradient(to bottom,rgba(255,255,255,.2),rgba(255,255,255,.92) 45%)}
+.gate div{max-width:340px;padding:12px}
+.gate .ico{width:22px;height:22px;color:var(--plum)}
+.gate p{margin:6px 0 12px;color:#333}
+.seg{padding:14px;font-size:13px}
+.seg h4{margin:0 0 10px;font-size:14px;display:flex;gap:6px;align-items:center}
+.seg .ph{border:1px dashed #d4d0d8;border-radius:10px;padding:12px;color:var(--mute);text-align:center;margin-top:8px}
+/* modal / overlay */
+.modal{position:absolute;inset:0;background:rgba(26,26,26,.55);display:grid;place-items:center;z-index:20;padding:16px}
+.modal .card{max-width:440px;width:100%;padding:26px 28px;text-align:center}
+.modal .ico.big{width:28px;height:28px;color:var(--plum)}
+.modal .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.code{letter-spacing:.5em;font-size:22px;text-align:center}
+.qr{width:132px;height:132px;margin:10px auto 0;border:1px solid var(--line);border-radius:8px;background:
+ conic-gradient(#222 25%,#fff 0 50%,#222 0 75%,#fff 0) 0 0/22px 22px;opacity:.85}
+.steps{display:flex;gap:10px;align-items:flex-start;text-align:left;margin-top:14px}
+.steps .n{width:22px;height:22px;border-radius:50%;background:var(--plum);color:#fff;font-size:12px;display:grid;place-items:center;flex:none}
+.toast{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);background:#1f1a22;color:#fff;border-radius:8px;padding:9px 16px;font-size:13px;z-index:30}
+.toast[hidden]{display:none}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+@media (max-width:900px){.plans{grid-template-columns:1fr}}
+.plan{padding:20px}
+.plan.dark{background:#1f1c23;color:#fff;border-color:#1f1c23}
+.plan h3{font-size:12px;letter-spacing:.08em;margin:0 0 8px}
+.plan ul{margin:12px 0 18px;padding-left:18px;color:inherit;font-size:13.5px}
+.plan .btn{width:100%}
+.ok{display:grid;place-items:center;margin:4px 0 8px}
+.ok svg{width:56px;height:56px;color:#3d6b4a;stroke-width:1.6}
+</style>
+</head>
+<body>
+<div class="proto">
+  <b>Prototype controls</b>
+  <button type="button" data-a="restart">Restart</button>
+  <button type="button" data-a="autofill">Autofill example</button>
+  <label><input type="checkbox" id="fb"> Simulate: no events near me</label>
+  <span class="note">Sample data and placeholder copy. Not real listings. Desktop only: mobile is out of scope for the MVP (assumes desktop use is higher; unverified).</span>
+</div>
+<div class="layout">
+  <nav class="rail" aria-label="Flow steps" id="rail"></nav>
+  <main><div class="app" id="app"><div class="top" id="top"></div><div id="screen"></div><div id="modalhost"></div><div class="toast" id="toast" hidden></div></div></main>
+</div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s);
+const IC={
+ cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+ pin:'<path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+ bld:'<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/>',
+ ppl:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.2"/><path d="M16 14.3c3 0 5 2 5 5"/>',
+ lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 118 0v3"/>',
+ chk:'<path d="M5 12l5 5 9-10"/>',
+ arr:'<path d="M7 17L17 7M9 7h8v8"/>',
+ back:'<path d="M19 12H5M11 6l-6 6 6 6"/>',
+ x:'<path d="M6 6l12 12M18 6L6 18"/>',
+ search:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/>',
+ chev:'<path d="M6 9l6 6 6-6"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+ calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/>',
+ plan:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M12 13v5M9.5 15.5h5"/>'
+};
+const ico=(n,c='')=>`<svg class="ico ${c}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+const TOPICS=["Cars","Cars & Motorcycles","Car Auctions","Automotive Industry","Auto Parts","Auto Body & Collision","Classic Cars","Machinery & Equipment","Electric Vehicles","Fleet & Trucking"];
+const SUGGEST=["Cars","Auto Parts","Auto Body & Collision","Classic Cars","Machinery & Equipment"];
+const CITIES=["New York, NY","Newark, NJ","Philadelphia, PA","Boston, MA","Chicago, IL","Detroit, MI","Austin, TX","Los Angeles, CA"];
+const EVENTS={
+ nyias:{id:"nyias",n:"NY International Auto Show",t:"New York International Auto Show 2027",d:"Apr 2 – 11, 2027",c:"New York",v:"Javits Center",a:"98,420",g:"g1",why:"Automotive · 0 mi",ppl:2418,org:312},
+ body:{id:"body",n:"Northeast Auto Body & Collision Summit",t:"Northeast Auto Body & Collision Summit 2027",d:"Mar 9 – 11, 2027",c:"Newark",v:"Newark Expo Hall",a:"6,310",g:"g2",why:"Auto body · 12 mi",ppl:980,org:141},
+ parts:{id:"parts",n:"Mid-Atlantic Auto Parts Fair",t:"Mid-Atlantic Auto Parts Fair 2027",d:"Feb 23 – 25, 2027",c:"Philadelphia",v:"Pennsylvania Convention Center",a:"14,880",g:"g4",why:"Auto parts · 95 mi",ppl:1320,org:208},
+ cce:{id:"cce",n:"Classic Car Expo East",t:"Classic Car Expo East 2027",d:"May 14 – 16, 2027",c:"Hartford",v:"Hartford Convention Center",a:"22,150",g:"g3",why:"Classic cars · 115 mi",ppl:1760,org:233},
+ mach:{id:"mach",n:"Northeast Machinery & Equipment Expo",t:"Northeast Machinery & Equipment Expo 2027",d:"Apr 20 – 22, 2027",c:"Albany",v:"Albany Capital Center",a:"7,940",g:"g5",why:"Machinery · 150 mi",ppl:640,org:97},
+ ces:{id:"ces",n:"CES 2027",t:"CES 2027",d:"Jan 6 – 9, 2027",c:"Las Vegas",v:"LVCC Campus",a:"110,653",g:"g5",why:"Major event",ppl:5200,org:640},
+ nrf:{id:"nrf",n:"NRF 2027",t:"NRF 2027",d:"Jan 10 – 12, 2027",c:"New York",v:"Jacob K. Javits Convention Center",a:"109,828",g:"g1",why:"Major event",ppl:4800,org:590},
+ mwc:{id:"mwc",n:"MWC Barcelona 2027",t:"MWC Barcelona 2027",d:"Mar 1 – 4, 2027",c:"Barcelona",v:"Fira de Barcelona Gran Vía",a:"151,764",g:"g4",why:"Major event",ppl:6100,org:720},
+ sxsw:{id:"sxsw",n:"SXSW 2027",t:"SXSW 2027",d:"Mar 15 – 21, 2027",c:"Austin",v:"Downtown Multi-Venue Campus",a:"—",g:"g5",why:"Major event",ppl:3900,org:470},
+ gdc:{id:"gdc",n:"GDC Festival of Gaming 2027",t:"GDC Festival of Gaming 2027",d:"Mar 1 – 5, 2027",c:"San Francisco",v:"Moscone Center",a:"—",g:"g1",why:"Major event",ppl:2900,org:350}
+};
+const NEAR=["nyias","body","parts","cce","mach"],MAJOR=["ces","nrf","mwc","sxsw","gdc"];
+const ATT=[["Jordan P.","Director of Fleet Sales","Northline Motors","Strong"],["Priya S.","VP Marketing","Apex Auto Group","Strong"],["Marcus L.","Head of Partnerships","Torque Labs","Medium"],["Elena R.","Field Marketing Manager","Brightway Dealer Services","Strong"],["Sam K.","Regional Sales Lead","Granite Parts Co.","Medium"]];
+const ORGS=[["Northline Motors",14],["Apex Auto Group",9],["Torque Labs",7],["Brightway Dealer Services",6],["Granite Parts Co.",5]];
+
+let S={screen:"signup",email:"",loc:"",topics:[],fb:false,created:false,verified:false,opened:[],cur:null,pending:null,tab:"about",modal:false,dismissed:false,sent:false,salesFrom:"verify"};
+const h=window.claude?.hot;
+h?.snapshot?.(()=>S);
+
+/* ---------- top bar ---------- */
+function drawTop(){
+ const used=S.opened.length;
+ $("#top").innerHTML=`<div class="logo"><i></i>Vendelux</div><nav><span class="on">Explore</span><span>Planner</span></nav><div class="sp">${S.created?`${S.verified?'<span class="pill">Email verified</span>':''}<span class="pill">Free plan · previews ${used} of 2</span><span class="av">${esc((S.email||"U")[0].toUpperCase())}</span>`:`<span class="pill">Free account</span>`}</div>`;
+}
+function rail(){
+ const items=[["signup","1 · Signup form","Email, city, topics"],["home","2 · Curated home","Events for you"],["event","3 · Free preview","Truncated data, no sign-in"],["modal","4 · Previews used","Pop-up after 2 previews"],["verify","5 · Verify email","After Talk to sales"],["auth","5b · Authenticator","If no email arrives"],["sales","6 · Contact sales","Talk to sales"]];
+ const cur=S.modal?"modal":S.screen==="event"?"event":S.screen;
+ $("#rail").innerHTML="<h3>Flow steps</h3>"+items.map(([id,l,s])=>`<button type="button" data-a="jump" data-v="${id}" ${id===cur?'aria-current="step"':""}>${l}<small>${s}</small></button>`).join("");
+}
+function toast(t){const e=$("#toast");e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2600)}
+
+/* ---------- screens ---------- */
+function render(){
+ drawTop();rail();
+ const m=S.modal?planModal():"";
+ $("#modalhost").innerHTML=m;
+ const f={signup,home,event,verify,auth,sales}[S.screen];
+ $("#screen").innerHTML=f();
+ if(S.screen==="signup")bindSignup();
+ $("#fb").checked=S.fb;
+ try{window.scrollTo({top:0})}catch(e){}
+}
+function signup(){
+ return `<div class="center"><div class="card form">
+ <h1>Create your free account</h1>
+ <p class="sub">Tell us a little and we'll show you events that fit. Work or personal email is fine.</p>
+ <div class="fld"><input id="email" type="email" autocomplete="email" placeholder=" "><label for="email">Email address</label></div>
+ <div class="fld"><input id="loc" type="text" autocomplete="off" placeholder=" "><label for="loc">City or ZIP</label><div class="dd" id="locdd" hidden></div></div>
+ <p class="help">We'll show events near you first. <button type="button" class="linkbtn" data-a="useloc">Use my location</button></p>
+ <div class="fld"><input id="topic" type="text" autocomplete="off" placeholder=" "><label for="topic">Add a topic</label><div class="dd" id="topicdd" hidden></div></div>
+ <div class="chips" id="sel"></div>
+ <p class="sugl">Suggested</p><div class="chips" id="sug"></div>
+ <button class="btn p w" id="go" type="button" data-a="create" disabled>Create account</button>
+ <p class="help" style="text-align:center;margin-top:12px">Next you'll see events picked for you. No credit card.</p>
+ </div></div>`;
+}
+function bindSignup(){
+ $("#email").value=S.email;$("#loc").value=S.loc;
+ const upd=()=>{
+  $("#sel").innerHTML=S.topics.map(t=>`<button type="button" class="chip sel" data-a="rmtopic" data-v="${esc(t)}">${esc(t)} ${ico("x")}</button>`).join("");
+  $("#sug").innerHTML=SUGGEST.filter(t=>!S.topics.includes(t)).map(t=>`<button type="button" class="chip" data-a="addtopic" data-v="${esc(t)}">+ ${esc(t)}</button>`).join("");
+  $("#go").disabled=!(/^\S+@\S+\.\S+$/.test(S.email)&&S.loc.trim()&&S.topics.length);
+ };
+ upd();S.upd=upd;
+ $("#email").addEventListener("input",e=>{S.email=e.target.value;upd()});
+ $("#loc").addEventListener("input",e=>{S.loc=e.target.value;upd();const q=S.loc.toLowerCase(),r=q?CITIES.filter(c=>c.toLowerCase().includes(q)&&c!==S.loc).slice(0,4):[];const dd=$("#locdd");dd.innerHTML=r.map(c=>`<button type="button" data-a="pickloc" data-v="${esc(c)}">${esc(c)}</button>`).join("");dd.hidden=!r.length});
+ $("#topic").addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase(),r=q?TOPICS.filter(t=>t.toLowerCase().includes(q)&&!S.topics.includes(t)).slice(0,5):[];const dd=$("#topicdd");dd.innerHTML=r.map(t=>`<button type="button" data-a="addtopic" data-v="${esc(t)}">${esc(t)}</button>`).join("");dd.hidden=!r.length});
+ for(const id of["locdd","topicdd"])$("#"+id).addEventListener("mousedown",e=>e.preventDefault());
+ for(const id of["loc","topic"])$("#"+id).addEventListener("blur",()=>{$("#"+id+"dd").hidden=true});
+}
+function evCard(id){
+ const e=EVENTS[id],seen=S.opened.includes(id);
+ return `<article class="ev"><div class="eh ${e.g}"><span class="why">${esc(e.why)}</span>${esc(e.n.toUpperCase())}</div>
+ <div class="eb"><h3>${esc(e.n)}</h3>
+ <div class="meta">${ico("cal")}${esc(e.d)}</div><div class="meta">${ico("pin")}${esc(e.c)}</div><div class="meta">${ico("bld")}${esc(e.v)}</div>
+ <div class="ef"><span><b>${e.a}</b><small>attendees</small></span>${seen?'<span class="done">Previewed</span>':''}<button class="btn o s" type="button" data-a="view" data-v="${id}">View ${ico("arr")}</button></div></div></article>`;
+}
+function home(){
+ const tp=S.topics.join(", ")||"your topics",list=S.fb?MAJOR:NEAR;
+ const banner=S.dismissed?"":S.fb
+  ?`<div class="banner fb"><span><b>No upcoming ${esc(tp)} events near ${esc(S.loc)}.</b> Showing major upcoming events instead. You can change your topics or location anytime.</span><button type="button" data-a="dismiss" aria-label="Dismiss">${ico("x")}</button></div>`
+  :`<div class="banner"><span><b>Welcome! </b>These events match ${esc(tp)} near ${esc(S.loc)}. Open any two to preview attendee data for free.</span><button type="button" data-a="dismiss" aria-label="Dismiss">${ico("x")}</button></div>`;
+ return `<div class="pad"><h1>Events for you</h1><p class="sub">Discover and analyze events across your target market.</p>${banner}
+ <div class="ctx">Based on:${S.topics.map(t=>`<span class="chip sel">${esc(t)}</span>`).join("")}<span class="chip">${ico("pin")} ${esc(S.loc)}</span><button type="button" class="linkbtn" data-a="edit">Edit</button></div>
+ <div class="search">${ico("search")} Search 250k+ B2B events</div>
+ <div class="filters"><span>Format ${ico("chev")}</span><span>Country ${ico("chev")}</span><span>State / Province ${ico("chev")}</span><span>City ${ico("chev")}</span><span>${ico("cal")} Dec 17, 2026 – Dec 17, 2027 ${ico("chev")}</span></div>
+ <div style="font-size:13px;color:#555">Showing <b>${list.length}</b> events</div>
+ <div class="grid">${list.map(evCard).join("")}</div></div>`;
+}
+function event(){
+ const e=EVENTS[S.cur]||EVENTS.nyias;
+ const t=S.tab;
+ const left=t==="about"?`<div class="card cp"><h2>About ${esc(e.t)}</h2><p>Placeholder description. The ultimate gathering for this industry returns to ${esc(e.c)} with exhibits, demos and conference sessions.</p><p>Visitors will find the latest products, trade buyers and decision makers all in one place.</p><button class="linkbtn" type="button">Visit event website ${ico("arr")}</button></div>
+  <div class="card cp" style="margin-top:16px"><h2>Attendee data</h2><div class="stats"><div class="stat"><b>${e.ppl.toLocaleString()}</b><small>attendees tracked</small></div><div class="stat"><b>${e.org}</b><small>organizations</small></div><div class="stat"><b>${e.a}</b><small>last year</small></div></div><p style="margin-top:12px">Open the Attendees tab to see who is likely to be there.</p></div>`
+  :t==="att"?`<div class="card tw"><table><thead><tr><th>Name</th><th>Title</th><th>Company</th><th>Fit</th></tr></thead><tbody>${ATT.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td><span class="match ${r[3]==="Medium"?"m2":""}">${r[3]}</span></td></tr>`).join("")}${[1,2,3,4].map(()=>`<tr class="blur"><td>Alex Morgan</td><td>Sales Director</td><td>Sample Motors Inc.</td><td><span class="match">Strong</span></td></tr>`).join("")}</tbody></table>
+   <div class="gate" style="top:250px"><div>${ico("lock")}<p><b>${(e.ppl-5).toLocaleString()} more attendees</b><br>You're previewing 5 of ${e.ppl.toLocaleString()}.</p><button class="btn p" type="button" data-a="seeall">See all attendees</button></div></div></div>`
+  :`<div class="card tw"><table><thead><tr><th>Organization</th><th>Attendees</th></tr></thead><tbody>${ORGS.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}${[1,2,3].map(()=>`<tr class="blur"><td>Sample Company Name</td><td>4</td></tr>`).join("")}</tbody></table>
+   <div class="gate" style="top:230px"><div>${ico("lock")}<p><b>${(e.org-5)} more organizations</b><br>You're previewing 5 of ${e.org}.</p><button class="btn p" type="button" data-a="seeall">See all organizations</button></div></div></div>`;
+ const side=t==="about"?`<div class="card cp"><h2>Sponsorship opportunities</h2><p>Download the sponsor packet and explore packages to put your brand in front of this audience.</p><button class="btn p" type="button" style="width:100%">Request sponsorship info</button></div>`:"";
+ return `<div class="pad"><button class="back" type="button" data-a="goHome">${ico("back")} Back to Explore</button>
+ <div class="hero ${e.g==="g1"?"g1":""}"><div class="tags"><span class="tag">UPCOMING</span><span class="tag">FREE PREVIEW ${S.opened.length} OF 2</span></div><h1>${esc(e.t)}</h1><div class="m"><span>${ico("cal")}${esc(e.d)}</span><span>${ico("pin")}${esc(e.v)}, ${esc(e.c)}</span></div></div>
+ <div class="acts"><button class="btn o" type="button" disabled>${ico("calc")} Calculate ROI</button><button class="btn o" type="button" disabled>${ico("plan")} Add to Planner</button></div>
+ <div class="tabs" role="tablist">${[["about","About","info"],["att","Attendees","ppl"],["org","Organizations","bld"]].map(([k,l,i])=>`<button role="tab" type="button" data-a="tab" data-v="${k}" aria-selected="${t===k}">${ico(i)} ${l}</button>`).join("")}</div>
+ <div class="${t==="about"?"two":""}"><div>${left}</div>${side?`<div>${side}</div>`:""}</div></div>`;
+}
+function verify(){
+ return `<div class="center"><div class="card form" style="text-align:center">
+ <h1>Verify your email to talk to sales</h1>
+ <p class="sub">We sent a 6-digit code to <b>${esc(S.email)}</b>. Verify it, then tell us what you need.</p>
+ <div class="fld"><input id="vcode" class="code" inputmode="numeric" maxlength="6" placeholder=" "><label for="vcode">6-digit code</label></div>
+ <p class="help">Prototype: any 6 digits will work.</p>
+ <button class="btn p w" type="button" data-a="verifyok">Verify and continue</button>
+ <p class="help" style="margin-top:16px"><button class="linkbtn" type="button" data-a="resend">Resend code</button> &nbsp;·&nbsp; <button class="linkbtn" type="button" data-a="noemail">I didn't get an email</button></p>
+ <p class="help"><button class="linkbtn" type="button" data-a="goHome">Back to events</button></p></div></div>`;
+}
+function auth(){
+ return `<div class="center"><div class="card form">
+ <h1>Verify with an authenticator app</h1><p class="sub">No email? Use an app like Google Authenticator or 1Password instead.</p>
+ <div class="steps"><span class="n">1</span><div>Scan this code with your authenticator app.<div class="qr" role="img" aria-label="Placeholder QR code"></div></div></div>
+ <div class="steps"><span class="n">2</span><div style="flex:1">Enter the 6-digit code it shows.<div class="fld" style="margin-top:14px"><input id="acode" class="code" inputmode="numeric" maxlength="6" placeholder=" "><label for="acode">6-digit code</label></div></div></div>
+ <button class="btn p w" type="button" data-a="verifyok">Verify and continue</button>
+ <p class="help" style="margin-top:16px;text-align:center">Still stuck? <button class="linkbtn" type="button" data-a="stuck">Contact sales instead</button> &nbsp;·&nbsp; <button class="linkbtn" type="button" data-a="go" data-v="verify">Back</button></p></div></div>`;
+}
+function sales(){
+ if(S.sentSales)return `<div class="center"><div class="card form" style="text-align:center"><div class="ok"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/>${IC.chk}</svg></div><h1>Thanks, we have your request</h1><p class="sub">Someone from our team will reach out to <b>${esc(S.email)}</b>. Placeholder: add a reply-time promise here once sales agrees one.</p><button class="btn o w" type="button" data-a="goHome">Back to events</button></div></div>`;
+ return `<div class="center"><div class="card form">
+ <h1>Talk to our team</h1><p class="sub">${S.salesFrom==="stuck"?"Having trouble verifying your email? We'll sort it out and unlock your account.":"Tell us what you need and we'll share pricing and unlock your account."}</p>
+ <div class="fld"><input value="${esc(S.email)}" readonly><label>Email (from your account)</label></div>
+ <div class="fld"><input id="sfn" placeholder=" "><label for="sfn">First name</label></div>
+ <div class="fld"><input id="sln" placeholder=" "><label for="sln">Last name</label></div>
+ <div class="fld"><textarea id="smsg" rows="3" placeholder=" "></textarea><label for="smsg">Message (optional)</label></div>
+ <button class="btn p w" type="button" data-a="sendsales">Contact sales</button>
+ <p class="help" style="margin-top:12px;text-align:center"><button class="linkbtn" type="button" data-a="goHome">Back to events</button></p></div></div>`;
+}
+function planModal(){
+ return `<div class="modal" role="dialog" aria-modal="true" aria-label="Free previews used"><div class="card">${ico("lock","big")}<h2 style="margin-top:8px">You've used your 2 free previews</h2><p class="sub">Talk to our team to see attendees and organizations for every event, plus segments and exports.</p><div class="row"><button class="btn p" type="button" data-a="toplans">Talk to sales</button></div><p class="help" style="margin-top:14px"><button class="linkbtn" type="button" data-a="closemodal">Keep browsing</button></p></div></div>`;
+}
+
+/* ---------- logic ---------- */
+function ensureDemo(){if(!S.email)S.email="alex@yourcompany.com";if(!S.loc)S.loc="New York, NY";if(!S.topics.length)S.topics=["Cars"];S.created=true}
+function firstId(){return S.fb?MAJOR[0]:NEAR[0]}
+function gate(){S.modal=true;render()}
+function openEvent(id){
+ if(!S.opened.includes(id)){
+  if(S.opened.length>=2)return gate();
+  S.opened.push(id);
+ }
+ S.cur=id;S.tab="about";S.screen="event";render();
+}
+const A={
+ restart(){const fb=S.fb;S={screen:"signup",email:"",loc:"",topics:[],fb,created:false,verified:false,opened:[],cur:null,pending:null,tab:"about",modal:false,dismissed:false,salesFrom:"verify"};render()},
+ autofill(){S.email="alex@yourcompany.com";S.loc="New York, NY";S.topics=["Cars"];S.screen="signup";S.modal=false;render()},
+ useloc(){S.loc="New York, NY";$("#loc").value=S.loc;S.upd()},
+ pickloc(v){S.loc=v;$("#loc").value=v;$("#locdd").hidden=true;S.upd()},
+ addtopic(v){if(!S.topics.includes(v))S.topics.push(v);$("#topic").value="";$("#topicdd").hidden=true;S.upd()},
+ rmtopic(v){S.topics=S.topics.filter(t=>t!==v);S.upd()},
+ create(){S.created=true;S.screen="home";render()},
+ edit(){S.screen="signup";render()},
+ dismiss(){S.dismissed=true;render()},
+ view(v){openEvent(v)},
+ tab(v){S.tab=v;render()},
+ goHome(){S.modal=false;S.screen="home";render()},
+ go(v){S.screen=v;render()},
+ verifyok(){S.verified=true;S.salesFrom="verify";S.sentSales=false;S.screen="sales";render()},
+ resend(){toast("Code sent again (placeholder)")},
+ noemail(){S.screen="auth";render()},
+ tosales(){S.salesFrom="verify";S.sentSales=false;S.screen="sales";render()},
+ toplans(){S.modal=false;S.sentSales=false;if(S.verified){S.salesFrom="verify";S.screen="sales"}else{S.screen="verify"}render()},
+ stuck(){S.modal=false;S.salesFrom="stuck";S.sentSales=false;S.screen="sales";render()},
+ sendsales(){S.sentSales=true;render()},
+ seeall(){gate()},
+ closemodal(){S.modal=false;S.screen="home";render()},
+ jump(v){
+  ensureDemo();S.modal=false;S.sentSales=false;
+  if(v==="signup"){S.created=false;S.screen="signup"}
+  else if(v==="home"){S.screen="home"}
+  else if(v==="event"){S.verified=false;S.opened=[firstId()];S.cur=firstId();S.tab="att";S.screen="event"}
+  else if(v==="verify"||v==="auth"){S.verified=false;const l=S.fb?MAJOR:NEAR;S.opened=[l[0],l[1]];S.screen=v}
+  else if(v==="sales"){S.verified=true;const l=S.fb?MAJOR:NEAR;S.opened=[l[0],l[1]];S.salesFrom="verify";S.screen="sales"}
+  else if(v==="modal"){S.verified=false;const l=S.fb?MAJOR:NEAR;S.opened=[l[0],l[1]];S.screen="home";S.modal=true}
+  render();
+ }
+};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b||!A[b.dataset.a])return;if(b.disabled)return;A[b.dataset.a](b.dataset.v)});
+$("#fb").addEventListener("change",e=>{S.fb=e.target.checked;S.opened=[];if(S.screen==="event"){S.screen="home"}render()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&S.modal)A.closemodal()});
+
+/* boot, restoring state after a republish */
+render();
+try{h?.ready?.(d=>{if(d&&d.screen){Object.assign(S,d);render()}})}catch(e){}
+</script>
+</body>
+</html>
